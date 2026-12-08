@@ -186,27 +186,27 @@ export const SeniorApprovalView = ({ onRefreshData = () => {}, onOpenLogin = () 
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 animate-in fade-in">
       
       {/* Top Banner */}
-      <div className="bg-[#0F172A] p-6 sm:p-8 rounded-3xl text-white shadow-xl border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-[#C83E1B] p-6 sm:p-8 rounded-3xl text-white shadow-xl border border-[#A22F12] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center space-x-2 text-xs font-bold text-amber-400 uppercase tracking-wider mb-2 font-mono">
+          <div className="flex items-center space-x-2 text-xs font-bold text-orange-100 uppercase tracking-wider mb-2 font-mono">
             <ShieldCheck className="w-4 h-4" />
             <span>Senior Authorization &amp; Sign-off Hub</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-black tracking-tight">
             Senior Approval Dashboard
           </h1>
-          <p className="mt-1 text-xs text-slate-300 max-w-xl">
+          <p className="mt-1 text-xs text-orange-50 max-w-xl">
             Review incoming student requests routed to registered seniors, inspect requested component names, check request date &amp; time, and approve or reject sign-offs.
           </p>
         </div>
 
         {/* Counter Badge */}
-        <div className="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-2xl p-4 shrink-0">
+        <div className="flex items-center space-x-3 bg-[#9E2B11] border border-white/20 rounded-2xl p-4 shrink-0">
           <div className="text-right">
-            <p className="text-2xl font-black text-amber-400 font-mono">{pendingRequests.length}</p>
-            <p className="text-[11px] text-slate-400 font-medium">Pending Review</p>
+            <p className="text-2xl font-black text-white font-mono">{pendingRequests.length}</p>
+            <p className="text-[11px] text-orange-100 font-medium">Pending Review</p>
           </div>
-          <div className="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center">
+          <div className="w-10 h-10 rounded-xl bg-white/15 text-orange-100 flex items-center justify-center">
             <Clock className="w-5 h-5" />
           </div>
         </div>
@@ -243,7 +243,7 @@ export const SeniorApprovalView = ({ onRefreshData = () => {}, onOpenLogin = () 
             <button
               type="button"
               onClick={onOpenLogin}
-              className="px-3.5 py-2 rounded-xl bg-[#0F172A] hover:bg-slate-800 text-white text-xs font-bold inline-flex items-center space-x-1.5 shadow-sm transition-colors cursor-pointer"
+              className="px-3.5 py-2 rounded-xl bg-[#C83E1B] hover:bg-[#A22F12] text-white text-xs font-bold inline-flex items-center space-x-1.5 shadow-sm transition-colors cursor-pointer"
             >
               <LogIn className="w-3.5 h-3.5" />
               <span>Sign In as Senior</span>

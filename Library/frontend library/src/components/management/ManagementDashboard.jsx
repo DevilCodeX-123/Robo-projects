@@ -72,18 +72,6 @@ export const ManagementDashboard = ({ onRefreshData = () => {}, defaultTab = 'ov
     imageUrl: ''
   });
 
-  // Student Modal (Admin only)
-  const [isStudentModalOpen, setIsStudentModalOpen] = useState(false);
-  const [studentForm, setStudentForm] = useState({
-    fullName: '',
-    email: '',
-    password: '',
-    department: 'Robotics & Automation',
-    academicYear: '1st Year',
-    teamName: 'Combat Robotics',
-    contactNumber: ''
-  });
-
   // Senior Modal (Admin only)
   const [isSeniorModalOpen, setIsSeniorModalOpen] = useState(false);
   const [editingSenior, setEditingSenior] = useState(null);
@@ -302,33 +290,6 @@ export const ManagementDashboard = ({ onRefreshData = () => {}, defaultTab = 'ov
     }
   };
 
-  // Admin: Add Student
-  const handleSaveStudent = async (e) => {
-    e.preventDefault();
-    if (!isAdmin) return;
-    try {
-      const res = await api.createStudentUser(studentForm);
-      if (res.success) {
-        showToast('success', `Student account created for "${studentForm.fullName}".`);
-        setIsStudentModalOpen(false);
-        setStudentForm({
-          fullName: '',
-          email: '',
-          password: '',
-          department: 'Robotics & Automation',
-          academicYear: '1st Year',
-          teamName: 'Combat Robotics',
-          contactNumber: ''
-        });
-        await loadAllData();
-      } else {
-        showToast('error', res.message || 'Failed to create student account.');
-      }
-    } catch (err) {
-      showToast('error', err.message || 'Server error creating student.');
-    }
-  };
-
   // Admin: Delete Student
   const handleDeleteStudent = async (stu) => {
     if (!isAdmin) return;
@@ -479,29 +440,29 @@ export const ManagementDashboard = ({ onRefreshData = () => {}, defaultTab = 'ov
       )}
 
       {/* TOP HEADER: SHARED UNIFIED MANAGEMENT DASHBOARD */}
-      <div className="bg-[#0F172A] rounded-3xl p-6 sm:p-8 text-white shadow-xl border border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div className="bg-[#C83E1B] rounded-3xl p-6 sm:p-8 text-white shadow-xl border border-[#A22F12] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div>
-          <div className="flex items-center space-x-2 text-xs font-mono font-bold uppercase tracking-wider text-blue-400 mb-2">
+          <div className="flex items-center space-x-2 text-xs font-mono font-bold uppercase tracking-wider text-orange-100 mb-2">
             <ShieldCheck className="w-4 h-4" />
             <span>Robotics Club Central Administration &bull; Lab 304</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-black tracking-tight">
             Admin Dashboard
           </h1>
-          <p className="text-xs text-slate-300 mt-1 max-w-2xl">
+          <p className="text-xs text-orange-50 mt-1 max-w-2xl">
             Administrative console for Robotics Lab leadership and seniors. Manage component inventory &amp; stock, review student requests, issue parts, and manage student and senior records.
           </p>
 
           <div className="flex flex-wrap items-center gap-2 mt-4">
             <span className={`inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-extrabold border ${
               isAdmin
-                ? 'bg-slate-800 text-slate-200 border-slate-700'
-                : 'bg-amber-500/20 text-amber-300 border-amber-500/40'
+                ? 'bg-[#9E2B11] text-white border-[#82220D]'
+                : 'bg-amber-500/20 text-amber-200 border-amber-400/40'
             }`}>
               {isAdmin ? <ShieldAlert className="w-3.5 h-3.5" /> : <UserCheck className="w-3.5 h-3.5" />}
               <span>{isAdmin ? 'System Administrator' : 'Senior Admin'}</span>
             </span>
-            <span className="text-xs text-slate-400 font-mono">
+            <span className="text-xs text-orange-100 font-mono">
               Signed in as: <strong className="text-white">{user?.fullName || 'Manager'}</strong>
             </span>
           </div>
@@ -509,21 +470,21 @@ export const ManagementDashboard = ({ onRefreshData = () => {}, defaultTab = 'ov
 
         {/* Quick Stats Banner */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 shrink-0">
-          <div className="p-3 bg-white/5 border border-white/10 rounded-2xl text-center min-w-[90px]">
-            <div className="text-xl font-black text-blue-400 font-mono">{activeComponents.length}</div>
-            <div className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Parts</div>
+          <div className="p-3 bg-[#9E2B11] border border-white/15 rounded-2xl text-center min-w-[90px]">
+            <div className="text-xl font-black text-white font-mono">{activeComponents.length}</div>
+            <div className="text-[10px] text-orange-100 uppercase tracking-wider font-semibold">Parts</div>
           </div>
-          <div className="p-3 bg-white/5 border border-white/10 rounded-2xl text-center min-w-[90px]">
-            <div className="text-xl font-black text-amber-400 font-mono">{pendingRequests.length}</div>
-            <div className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Pending</div>
+          <div className="p-3 bg-[#9E2B11] border border-white/15 rounded-2xl text-center min-w-[90px]">
+            <div className="text-xl font-black text-amber-300 font-mono">{pendingRequests.length}</div>
+            <div className="text-[10px] text-orange-100 uppercase tracking-wider font-semibold">Pending</div>
           </div>
-          <div className="p-3 bg-white/5 border border-white/10 rounded-2xl text-center min-w-[90px]">
-            <div className="text-xl font-black text-emerald-400 font-mono">{studentsList.length}</div>
-            <div className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Students</div>
+          <div className="p-3 bg-[#9E2B11] border border-white/15 rounded-2xl text-center min-w-[90px]">
+            <div className="text-xl font-black text-emerald-300 font-mono">{studentsList.length}</div>
+            <div className="text-[10px] text-orange-100 uppercase tracking-wider font-semibold">Students</div>
           </div>
-          <div className="p-3 bg-white/5 border border-white/10 rounded-2xl text-center min-w-[90px]">
-            <div className="text-xl font-black text-indigo-400 font-mono">{seniorsList.length}</div>
-            <div className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Seniors</div>
+          <div className="p-3 bg-[#9E2B11] border border-white/15 rounded-2xl text-center min-w-[90px]">
+            <div className="text-xl font-black text-orange-200 font-mono">{seniorsList.length}</div>
+            <div className="text-[10px] text-orange-100 uppercase tracking-wider font-semibold">Seniors</div>
           </div>
         </div>
       </div>
@@ -542,7 +503,7 @@ export const ManagementDashboard = ({ onRefreshData = () => {}, defaultTab = 'ov
               }}
               className={`px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all flex items-center space-x-2 cursor-pointer ${
                 isActive
-                  ? 'bg-[#0F172A] text-white shadow-sm'
+                  ? 'bg-[#C83E1B] text-white shadow-sm'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
               }`}
             >
@@ -668,7 +629,7 @@ export const ManagementDashboard = ({ onRefreshData = () => {}, defaultTab = 'ov
                       });
                       setIsCompModalOpen(true);
                     }}
-                    className="px-3.5 py-2 rounded-xl bg-[#0F172A] hover:bg-slate-800 text-white text-xs font-bold flex items-center space-x-1.5 shadow-xs cursor-pointer"
+                    className="px-3.5 py-2 rounded-xl bg-[#C83E1B] hover:bg-[#A22F12] text-white text-xs font-bold flex items-center space-x-1.5 shadow-xs cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Add Component</span>
@@ -789,7 +750,7 @@ export const ManagementDashboard = ({ onRefreshData = () => {}, defaultTab = 'ov
                   });
                   setIsCompModalOpen(true);
                 }}
-                className="px-4 py-2.5 bg-[#0F172A] hover:bg-slate-800 text-white rounded-xl text-xs font-bold inline-flex items-center space-x-2 shadow-sm cursor-pointer shrink-0"
+                className="px-4 py-2.5 bg-[#C83E1B] hover:bg-[#A22F12] text-white rounded-xl text-xs font-bold inline-flex items-center space-x-2 shadow-sm cursor-pointer shrink-0"
               >
                 <Plus className="w-4 h-4" />
                 <span>Add New Component</span>
@@ -1012,7 +973,7 @@ export const ManagementDashboard = ({ onRefreshData = () => {}, defaultTab = 'ov
                   onClick={() => setRequestFilter(st)}
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
                     requestFilter === st
-                      ? 'bg-[#0F172A] text-white'
+                      ? 'bg-[#C83E1B] text-white'
                       : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                   }`}
                 >
@@ -1237,7 +1198,7 @@ export const ManagementDashboard = ({ onRefreshData = () => {}, defaultTab = 'ov
                   });
                   setIsSeniorModalOpen(true);
                 }}
-                className="px-4 py-2.5 bg-[#0F172A] hover:bg-slate-800 text-white rounded-xl text-xs font-bold inline-flex items-center space-x-2 shadow-sm cursor-pointer shrink-0"
+                className="px-4 py-2.5 bg-[#C83E1B] hover:bg-[#A22F12] text-white rounded-xl text-xs font-bold inline-flex items-center space-x-2 shadow-sm cursor-pointer shrink-0"
               >
                 <Plus className="w-4 h-4" />
                 <span>Add Senior</span>
@@ -1250,7 +1211,7 @@ export const ManagementDashboard = ({ onRefreshData = () => {}, defaultTab = 'ov
               <div key={sen._id || sen.id} className="p-4 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-3">
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center space-x-3">
-                    <div className="w-10 h-10 rounded-xl bg-[#0F172A] text-white font-black text-sm flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-[#C83E1B] text-white font-black text-sm flex items-center justify-center shrink-0">
                       {sen.fullName?.charAt(0)?.toUpperCase() || 'S'}
                     </div>
                     <div>
@@ -1323,7 +1284,7 @@ export const ManagementDashboard = ({ onRefreshData = () => {}, defaultTab = 'ov
           {/* Profile Details Card */}
           <div className="bg-white rounded-3xl border border-slate-200/90 shadow-xs p-6 space-y-5">
             <div className="flex items-center space-x-3 pb-3 border-b border-slate-100">
-              <div className="w-12 h-12 rounded-2xl bg-[#0F172A] text-white flex items-center justify-center text-lg font-black">
+              <div className="w-12 h-12 rounded-2xl bg-[#C83E1B] text-white flex items-center justify-center text-lg font-black">
                 {user?.fullName?.charAt(0)?.toUpperCase() || 'M'}
               </div>
               <div>
@@ -1379,7 +1340,7 @@ export const ManagementDashboard = ({ onRefreshData = () => {}, defaultTab = 'ov
 
               <button
                 type="submit"
-                className="w-full py-2.5 bg-[#0F172A] hover:bg-slate-800 text-white rounded-xl font-bold flex items-center justify-center space-x-1.5 cursor-pointer shadow-xs"
+                className="w-full py-2.5 bg-[#C83E1B] hover:bg-[#A22F12] text-white rounded-xl font-bold flex items-center justify-center space-x-1.5 cursor-pointer shadow-xs"
               >
                 <Save className="w-4 h-4" />
                 <span>Save Profile Changes</span>
@@ -1545,7 +1506,7 @@ export const ManagementDashboard = ({ onRefreshData = () => {}, defaultTab = 'ov
               </div>
               <div className="flex justify-end space-x-2 pt-2">
                 <button type="button" onClick={() => setIsCompModalOpen(false)} className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-bold">Cancel</button>
-                <button type="submit" className="px-5 py-2 bg-[#0F172A] hover:bg-slate-800 text-white rounded-xl font-bold">Save Component</button>
+                <button type="submit" className="px-5 py-2 bg-[#C83E1B] hover:bg-[#A22F12] text-white rounded-xl font-bold">Save Component</button>
               </div>
             </form>
           </div>
@@ -1629,7 +1590,7 @@ export const ManagementDashboard = ({ onRefreshData = () => {}, defaultTab = 'ov
               </div>
               <div className="flex justify-end space-x-2 pt-2">
                 <button type="button" onClick={() => setIsSeniorModalOpen(false)} className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-bold">Cancel</button>
-                <button type="submit" className="px-5 py-2 bg-[#0F172A] hover:bg-slate-800 text-white rounded-xl font-bold">Save Senior</button>
+                <button type="submit" className="px-5 py-2 bg-[#C83E1B] hover:bg-[#A22F12] text-white rounded-xl font-bold">Save Senior</button>
               </div>
             </form>
           </div>

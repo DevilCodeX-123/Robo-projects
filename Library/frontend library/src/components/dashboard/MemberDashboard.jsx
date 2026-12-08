@@ -69,17 +69,17 @@ export const MemberDashboard = ({ onNavigate }) => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 animate-in fade-in">
       
       {/* Welcome Banner */}
-      <div className="bg-gradient-to-r from-[#0F172A] via-slate-900 to-blue-950 p-6 sm:p-8 rounded-3xl text-white shadow-xl border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+      <div className="bg-gradient-to-r from-[#C83E1B] via-[#B83416] to-[#9E2B11] p-6 sm:p-8 rounded-3xl text-white shadow-xl border border-[#A22F12] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
         <div>
-          <div className="flex items-center space-x-2 text-xs font-bold text-blue-400 uppercase tracking-wider mb-2">
+          <div className="flex items-center space-x-2 text-xs font-bold text-orange-100 uppercase tracking-wider mb-2">
             <Bot className="w-4 h-4" />
-            <span>Member Workspace & Dashboard</span>
+            <span>Member Workspace &amp; Dashboard</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
             Welcome back, {user?.fullName || 'Robotics Club Member'}!
           </h1>
-          <p className="mt-1 text-xs text-slate-300">
-            {user?.department} &bull; {user?.academicYear} &bull; Team: <strong className="text-cyan-300">{user?.teamName}</strong>
+          <p className="mt-1 text-xs text-orange-50">
+            {user?.department} &bull; {user?.academicYear} &bull; Team: <strong className="text-white">{user?.teamName}</strong>
           </p>
         </div>
 
@@ -87,16 +87,16 @@ export const MemberDashboard = ({ onNavigate }) => {
         <div className="flex flex-wrap items-center gap-2 shrink-0">
           <button
             onClick={() => onNavigate('home')}
-            className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md shadow-blue-500/20 transition-all flex items-center space-x-1.5"
+            className="px-4 py-2.5 rounded-xl bg-white hover:bg-orange-50 text-[#C83E1B] font-bold text-xs shadow-md transition-all flex items-center space-x-1.5"
           >
             <Plus className="w-4 h-4" />
-            <span>Browse & Request</span>
+            <span>Browse &amp; Request</span>
           </button>
           <button
             onClick={() => onNavigate('home')}
-            className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs transition-all flex items-center space-x-1.5"
+            className="px-4 py-2.5 rounded-xl bg-[#9E2B11] hover:bg-[#82220D] border border-white/25 text-white font-bold text-xs transition-all flex items-center space-x-1.5"
           >
-            <Archive className="w-4 h-4 text-cyan-400" />
+            <Archive className="w-4 h-4 text-orange-200" />
             <span>Storage Almirah</span>
           </button>
         </div>

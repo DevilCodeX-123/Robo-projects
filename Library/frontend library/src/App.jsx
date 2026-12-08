@@ -27,8 +27,6 @@ import { useCart } from './context/CartContext';
 import { api } from './services/api';
 import { ALMIRAH_COMPONENTS, getDefaultGraphicForCategory } from './data/componentAssets';
 import { 
-  Clock, 
-  CheckCircle, 
   Layers, 
   ArrowRight, 
   Box, 
@@ -244,22 +242,14 @@ export function App() {
     });
   };
 
-  // Requirement 1 Stat Counters
-  const pendingRequestsCount = dbRequests.filter(r => 
-    ['SUBMITTED', 'UNDER_REVIEW', 'AWAITING_INFO'].includes(r.status)
-  ).length;
-
-  const approvedTodayCount = dbRequests.filter(r => 
-    ['APPROVED', 'READY_FOR_PICKUP', 'ISSUED'].includes(r.status)
-  ).length;
-
+  // Stat Counter
   const totalStockQuantity = almirahComponents.reduce((acc, c) => acc + (c.availableStock || 0), 0);
 
   if (authLoading) {
     return (
-      <div className="min-h-screen bg-[#0F172A] flex flex-col items-center justify-center text-white">
-        <div className="w-12 h-12 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mb-4" />
-        <p className="text-sm font-semibold tracking-wide font-mono">Initializing Robotics Club System...</p>
+      <div className="min-h-screen bg-[#C83E1B] flex flex-col items-center justify-center text-white">
+        <div className="w-12 h-12 border-4 border-orange-200 border-t-transparent rounded-full animate-spin mb-4" />
+        <p className="text-sm font-semibold tracking-wide font-mono text-orange-100">Initializing Robotics Club System...</p>
       </div>
     );
   }
@@ -320,59 +310,13 @@ export function App() {
                 </div>
 
                 {/* =========================================================================
-                    REQUIREMENT 1: DASHBOARD STATS METRICS BAR
-                    - Pending Requests count
-                    - Approved Today count
+                    DASHBOARD STATS METRICS BAR
                     - Components Inventory section
                     - View All Components option
                    ========================================================================= */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5 pt-2 border-t border-slate-100">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2 border-t border-slate-100">
                   
-                  {/* Metric 1: Pending Requests count */}
-                  <div 
-                    onClick={() => setCurrentView('my-requests')}
-                    className="p-4 rounded-2xl bg-white border border-slate-200 hover:border-slate-300 shadow-2xs transition-all cursor-pointer flex items-center justify-between group"
-                  >
-                    <div>
-                      <div className="flex items-center space-x-1.5">
-                        <span className="w-2 h-2 rounded-full bg-amber-500" />
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                          Pending Requests
-                        </span>
-                      </div>
-                      <span className="text-2xl font-black text-slate-900 font-mono mt-1 block">
-                        {pendingRequestsCount}
-                      </span>
-                      <span className="text-[11px] text-slate-500">Awaiting sign-off</span>
-                    </div>
-                    <div className="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0 group-hover:bg-amber-50 group-hover:text-amber-700 transition-colors">
-                      <Clock className="w-5 h-5" />
-                    </div>
-                  </div>
-
-                  {/* Metric 2: Approved Today count */}
-                  <div 
-                    onClick={() => setCurrentView('my-requests')}
-                    className="p-4 rounded-2xl bg-white border border-slate-200 hover:border-slate-300 shadow-2xs transition-all cursor-pointer flex items-center justify-between group"
-                  >
-                    <div>
-                      <div className="flex items-center space-x-1.5">
-                        <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                          Approved Today
-                        </span>
-                      </div>
-                      <span className="text-2xl font-black text-slate-900 font-mono mt-1 block">
-                        {approvedTodayCount}
-                      </span>
-                      <span className="text-[11px] text-slate-500">Authorized requests</span>
-                    </div>
-                    <div className="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0 group-hover:bg-emerald-50 group-hover:text-emerald-700 transition-colors">
-                      <CheckCircle className="w-5 h-5" />
-                    </div>
-                  </div>
-
-                  {/* Metric 3: Components Inventory section */}
+                  {/* Metric 1: Components Inventory section */}
                   <div 
                     onClick={() => setCurrentView('components')}
                     className="p-4 rounded-2xl bg-white border border-slate-200 hover:border-slate-300 shadow-2xs transition-all cursor-pointer flex items-center justify-between group"
@@ -399,22 +343,22 @@ export function App() {
                     </div>
                   </div>
 
-                  {/* Metric 4: View All Components option */}
+                  {/* Metric 2: View All Components option */}
                   <div 
                     onClick={() => setCurrentView('components')}
-                    className="p-4 rounded-2xl bg-slate-900 text-white border border-slate-800 hover:bg-slate-800 transition-all cursor-pointer flex items-center justify-between group shadow-2xs"
+                    className="p-4 rounded-2xl bg-[#C83E1B] text-white border border-[#A22F12] hover:bg-[#A22F12] transition-all cursor-pointer flex items-center justify-between group shadow-2xs"
                   >
                     <div>
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-orange-100 block">
                         Catalog Directory
                       </span>
-                      <div className="text-sm font-bold text-white mt-1 group-hover:text-blue-300 transition-colors flex items-center space-x-1">
+                      <div className="text-sm font-bold text-white mt-1 group-hover:text-orange-100 transition-colors flex items-center space-x-1">
                         <span>View All Components</span>
                         <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                       </div>
-                      <span className="text-[11px] text-slate-400">Complete laboratory list</span>
+                      <span className="text-[11px] text-orange-100/90">Complete laboratory list</span>
                     </div>
-                    <div className="w-10 h-10 rounded-xl bg-white/10 text-white flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-white/15 text-white flex items-center justify-center shrink-0">
                       <LayoutGrid className="w-5 h-5" />
                     </div>
                   </div>
@@ -601,13 +545,13 @@ export function App() {
       />
 
       {/* Footer */}
-      <footer className="bg-[#0F172A] border-t border-slate-800 text-slate-400 py-6 text-xs">
+      <footer className="bg-[#C83E1B] border-t border-[#A22F12] text-orange-100 py-6 text-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center space-x-2">
             <span className="font-bold text-white">Robotics Club</span>
             <span>&bull; Component Management System &bull; Lab 304 Central</span>
           </div>
-          <div className="flex items-center space-x-4 text-slate-400">
+          <div className="flex items-center space-x-4 text-orange-100">
             <button onClick={() => setCurrentView('home')} className="hover:text-white transition-colors">Storage Almirah</button>
             <button onClick={() => setCurrentView('components')} className="hover:text-white transition-colors">Components</button>
             <button onClick={() => setCurrentView('my-requests')} className="hover:text-white transition-colors">My Requests</button>

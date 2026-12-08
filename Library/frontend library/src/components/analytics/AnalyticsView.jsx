@@ -36,15 +36,15 @@ export const AnalyticsView = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 animate-in fade-in">
       
       {/* Header Banner */}
-      <div className="bg-[#0F172A] p-6 sm:p-8 rounded-3xl text-white shadow-xl border border-slate-800">
-        <div className="flex items-center space-x-2 text-xs font-bold text-blue-400 uppercase tracking-wider mb-2">
+      <div className="bg-[#C83E1B] p-6 sm:p-8 rounded-3xl text-white shadow-xl border border-[#A22F12]">
+        <div className="flex items-center space-x-2 text-xs font-bold text-orange-100 uppercase tracking-wider mb-2">
           <TrendingUp className="w-4 h-4" />
           <span>Real-time Laboratory Intelligence</span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-          Robotics Lab Analytics & Inventory Reports
+          Robotics Lab Analytics &amp; Inventory Reports
         </h1>
-        <p className="mt-1 text-xs text-slate-300">
+        <p className="mt-1 text-xs text-orange-50">
           Database calculations for stock levels, component utilization, borrowing patterns, and reorder alerts.
         </p>
       </div>

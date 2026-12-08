@@ -54,7 +54,6 @@ export const ComponentDetailAndRequestPanel = ({
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const [recentRequests, setRecentRequests] = useState([]);
-  const [loadingRequests, setLoadingRequests] = useState(false);
 
   // Sync student name when user changes
   useEffect(() => {
@@ -82,29 +81,15 @@ export const ComponentDetailAndRequestPanel = ({
     }
   }, [selectedComponents, displayComp]);
 
-  // Handle Senior selection change
-  const handleSeniorChange = (seniorId) => {
-    setSelectedSeniorId(seniorId);
-    if (!seniorId) return;
-    const senior = seniors.find(s => (s._id || s.id) === seniorId);
-    if (senior) {
-      setSeniorName(senior.fullName || '');
-      setSeniorPhone(senior.phoneNumber || '');
-    }
-  };
-
   // Fetch recent student requests
   const fetchStudentRequests = async () => {
     try {
-      setLoadingRequests(true);
       const res = await api.getRequests();
       if (res.success && res.requests) {
         setRecentRequests(res.requests.slice(0, 3));
       }
     } catch (err) {
       console.error('Failed to fetch recent requests:', err);
-    } finally {
-      setLoadingRequests(false);
     }
   };
 
@@ -138,11 +123,6 @@ export const ComponentDetailAndRequestPanel = ({
 
     if (!studentName.trim()) {
       setErrorMessage('Please enter student name.');
-      return;
-    }
-
-    if (!seniorPhone.trim()) {
-      setErrorMessage('Please enter senior phone number.');
       return;
     }
 
@@ -221,25 +201,6 @@ export const ComponentDetailAndRequestPanel = ({
       setErrorMessage(err.message || 'Error communicating with backend server.');
     } finally {
       setSubmitting(false);
-    }
-  };
-
-  const activeSenior = seniors.find(s => (s._id || s.id) === selectedSeniorId) || seniors[0] || null;
-
-  const getStatusBadge = (status) => {
-    switch (status) {
-      case 'SUBMITTED':
-      case 'UNDER_REVIEW':
-        return { label: 'Pending Review', color: 'bg-amber-100 text-amber-800 border-amber-200', icon: Clock };
-      case 'APPROVED':
-      case 'READY_FOR_PICKUP':
-        return { label: 'Approved', color: 'bg-emerald-100 text-emerald-800 border-emerald-200', icon: CheckCircle };
-      case 'ISSUED':
-        return { label: 'Assigned', color: 'bg-blue-100 text-blue-800 border-blue-200', icon: ShieldCheck };
-      case 'RETURNED':
-        return { label: 'Returned', color: 'bg-slate-100 text-slate-700 border-slate-200', icon: CheckCircle };
-      default:
-        return { label: status, color: 'bg-slate-100 text-slate-700 border-slate-200', icon: Clock };
     }
   };
 
@@ -361,9 +322,9 @@ export const ComponentDetailAndRequestPanel = ({
           <div className="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs flex items-start space-x-2.5 animate-in fade-in duration-200">
             <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
             <div>
-              <p className="font-bold">Permission Request Sent to Senior!</p>
+              <p className="font-bold">Permission Request Sent!</p>
               <p className="text-emerald-700 mt-0.5">
-                Sent to <strong className="text-emerald-900">{activeSenior?.fullName || 'Senior'}</strong> ({seniorPhone}). Your component request is registered.
+                Your component request has been submitted. Any Senior or Admin can now review and approve it.
               </p>
             </div>
           </div>
@@ -485,105 +446,6 @@ export const ComponentDetailAndRequestPanel = ({
             )}
           </button>
         </form>
-      </div>
-
-      {/* =========================================================================
-          3. REQUEST STATUS SECTION
-         ========================================================================= */}
-      <div className="bg-white rounded-3xl border border-slate-200/90 shadow-md p-5 space-y-3.5">
-        <div className="flex items-center justify-between pb-2.5 border-b border-slate-100">
-          <div className="flex items-center space-x-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-blue-600" />
-            <h3 className="text-sm font-bold uppercase tracking-wider text-slate-800">
-              Request Status
-            </h3>
-          </div>
-          <button
-            onClick={onNavigateToRequests}
-            className="text-xs text-blue-600 hover:text-blue-700 font-bold flex items-center space-x-1"
-          >
-            <span>View All</span>
-            <ArrowRight className="w-3 h-3" />
-          </button>
-        </div>
-
-        {loadingRequests ? (
-          <div className="py-6 text-center text-xs text-slate-400">
-            Updating request statuses...
-          </div>
-        ) : recentRequests.length === 0 ? (
-          <div className="py-6 text-center text-xs text-slate-400">
-            No active requests. Select components and send a request to track it here.
-          </div>
-        ) : (
-          <div className="space-y-2.5">
-            {recentRequests.map((req) => {
-              const badge = getStatusBadge(req.status);
-              const BadgeIcon = badge.icon;
-              const itemCount = req.items?.reduce((acc, item) => acc + (item.requestedQuantity || 1), 0) || 1;
-              const mainCompName = req.items?.[0]?.componentName || 'Robotics Component';
-
-              return (
-                <div 
-                  key={req._id || req.id || req.requestCode}
-                  onClick={onNavigateToRequests}
-                  className="p-3 rounded-2xl bg-slate-50 hover:bg-blue-50/40 border border-slate-200/80 transition-colors cursor-pointer space-y-1.5"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-[11px] font-bold text-slate-700">
-                      {req.requestCode}
-                    </span>
-                    <span className={`inline-flex items-center space-x-1 px-2 py-0.5 rounded-full text-[10px] font-bold border ${badge.color}`}>
-                      <BadgeIcon className="w-3 h-3" />
-                      <span>{badge.label}</span>
-                    </span>
-                  </div>
-
-                  <div className="text-xs font-bold text-slate-800 truncate">
-                    {mainCompName} {req.items?.length > 1 && `+${req.items.length - 1} more`}
-                  </div>
-
-                  <div className="flex items-center justify-between text-[10px] text-slate-500 font-medium pt-0.5">
-                    <span className="truncate pr-2">Project: {req.projectName}</span>
-                    <div className="flex items-center space-x-2 shrink-0">
-                      <span>Qty: {itemCount}</span>
-                      {['ISSUED', 'PARTIALLY_RETURNED', 'OVERDUE'].includes(req.status) && (
-                        <button
-                          type="button"
-                          onClick={async (e) => {
-                            e.stopPropagation();
-                            if (!window.confirm(`Return components for ${req.requestCode} and restock Almirah?`)) return;
-                            try {
-                              const returnItems = (req.items || []).map((it) => ({
-                                componentId: it.component,
-                                returnedQuantity: Math.max(0, (it.issuedQuantity || it.approvedQuantity || it.requestedQuantity) - (it.returnedQuantity || 0)),
-                                condition: 'GOOD',
-                                notes: 'Quick return from Almirah dashboard'
-                              }));
-                              const res = await api.processReturn(req._id || req.id, returnItems);
-                              if (res.success) {
-                                await fetchStudentRequests();
-                                if (onRequestSuccess) onRequestSuccess();
-                              } else {
-                                alert(res.message || 'Return failed');
-                              }
-                            } catch (err) {
-                              alert(err.message || 'Failed to process return');
-                            }
-                          }}
-                          className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white font-bold shadow-2xs cursor-pointer"
-                        >
-                          <RotateCcw className="w-2.5 h-2.5" />
-                          <span>Return</span>
-                        </button>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        )}
       </div>
 
     </div>

@@ -578,16 +578,16 @@ export const AdminView = ({ onRefreshData = () => {} }) => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 animate-in fade-in">
       {/* Top Admin Banner */}
-      <div className="bg-slate-900 p-6 sm:p-8 rounded-3xl text-white shadow-xl border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-[#C83E1B] p-6 sm:p-8 rounded-3xl text-white shadow-xl border border-[#A22F12] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center space-x-2 text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 font-mono">
-            <ShieldAlert className="w-4 h-4 text-amber-400" />
+          <div className="flex items-center space-x-2 text-xs font-bold text-orange-100 uppercase tracking-wider mb-2 font-mono">
+            <ShieldAlert className="w-4 h-4 text-amber-300" />
             <span>Administrator Control Center</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-black tracking-tight">
             Robotics Club Admin Dashboard
           </h1>
-          <p className="mt-1 text-xs text-slate-300 max-w-xl">
+          <p className="mt-1 text-xs text-orange-50 max-w-xl">
             Add parts one-by-one or in bulk anytime later, upload photos, customize categories, restore archived parts, and adjust live Smart Almirah quantities.
           </p>
         </div>
@@ -691,7 +691,7 @@ export const AdminView = ({ onRefreshData = () => {} }) => {
               onClick={() => setActiveTab(tab.id)}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap flex items-center space-x-2 cursor-pointer ${
                 activeTab === tab.id
-                  ? 'bg-slate-900 text-white shadow-2xs'
+                  ? 'bg-[#C83E1B] text-white shadow-2xs'
                   : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200'
               }`}
             >
@@ -764,7 +764,7 @@ export const AdminView = ({ onRefreshData = () => {} }) => {
                   }}
                   className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                     partsStatusView === 'ACTIVE'
-                      ? 'bg-[#0F172A] text-white'
+                      ? 'bg-[#C83E1B] text-white'
                       : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                   }`}
                 >
@@ -778,7 +778,7 @@ export const AdminView = ({ onRefreshData = () => {} }) => {
                   }}
                   className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 cursor-pointer ${
                     partsStatusView === 'ARCHIVED'
-                      ? 'bg-[#0F172A] text-white'
+                      ? 'bg-[#C83E1B] text-white'
                       : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                   }`}
                 >
@@ -1289,19 +1289,19 @@ export const AdminView = ({ onRefreshData = () => {} }) => {
             className="bg-white rounded-3xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden max-h-[90vh] flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="p-5 bg-[#0F172A] text-white flex items-center justify-between shrink-0">
+            <div className="p-5 bg-[#C83E1B] text-white flex items-center justify-between shrink-0">
               <div>
                 <h3 className="text-base font-bold text-white">
                   {editingComp ? 'Edit Part Details & Stock' : 'Add New Part to Smart Almirah'}
                 </h3>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-orange-100">
                   Update details, upload a photo from your device, or save &amp; continue adding parts
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setIsCompModalOpen(false)}
-                className="w-7 h-7 rounded-full bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer"
+                className="w-7 h-7 rounded-full bg-[#9E2B11] text-orange-100 hover:text-white flex items-center justify-center cursor-pointer"
               >
                 &times;
               </button>
@@ -1561,7 +1561,7 @@ export const AdminView = ({ onRefreshData = () => {} }) => {
                     type="button"
                     disabled={savingComp}
                     onClick={() => submitComponentForm(true)}
-                    className="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-bold disabled:opacity-50 cursor-pointer"
+                    className="px-4 py-2 bg-[#C83E1B] hover:bg-[#A22F12] text-white rounded-xl font-bold disabled:opacity-50 cursor-pointer"
                   >
                     Save &amp; Add Another
                   </button>
@@ -1586,20 +1586,20 @@ export const AdminView = ({ onRefreshData = () => {} }) => {
             className="bg-white rounded-3xl max-w-4xl w-full shadow-2xl border border-slate-200 overflow-hidden max-h-[90vh] flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="p-5 bg-[#0F172A] text-white flex items-center justify-between shrink-0">
+            <div className="p-5 bg-[#C83E1B] text-white flex items-center justify-between shrink-0">
               <div>
                 <h3 className="text-base font-bold text-white flex items-center space-x-2">
-                  <ListPlus className="w-5 h-5 text-emerald-400" />
+                  <ListPlus className="w-5 h-5 text-emerald-300" />
                   <span>Bulk Add Multiple Parts</span>
                 </h3>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-orange-100">
                   Add multiple parts quickly at once whenever you receive or catalog new robotics club stock
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setIsBulkModalOpen(false)}
-                className="w-7 h-7 rounded-full bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer"
+                className="w-7 h-7 rounded-full bg-[#9E2B11] text-orange-100 hover:text-white flex items-center justify-center cursor-pointer"
               >
                 &times;
               </button>

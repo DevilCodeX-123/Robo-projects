@@ -75,7 +75,7 @@ export const LeftSidebar = ({
       label: 'Admin Dashboard',
       badge: 'Admin',
       icon: ShieldCheck,
-      badgeColor: 'bg-slate-800 text-slate-200 border-slate-700'
+      badgeColor: 'bg-[#9E2B11] text-orange-100 border-[#82220D]'
     });
   }
 
@@ -85,13 +85,13 @@ export const LeftSidebar = ({
       {isOpen && (
         <div 
           onClick={onClose} 
-          className="fixed inset-0 bg-slate-950/70 backdrop-blur-xs z-40 lg:hidden"
+          className="fixed inset-0 bg-black/60 backdrop-blur-xs z-40 lg:hidden"
         />
       )}
 
       {/* Sidebar Container */}
       <aside 
-        className={`fixed lg:sticky top-16 left-0 h-[calc(100vh-4rem)] w-64 bg-slate-900 border-r border-slate-800 flex flex-col justify-between shrink-0 z-50 transition-transform duration-300 ease-in-out ${
+        className={`fixed lg:sticky top-16 left-0 h-[calc(100vh-4rem)] w-64 bg-[#C83E1B] border-r border-[#A22F12] flex flex-col justify-between shrink-0 z-50 transition-transform duration-300 ease-in-out ${
           isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
@@ -99,11 +99,11 @@ export const LeftSidebar = ({
         <div className="p-4 space-y-5 overflow-y-auto">
           
           {/* Mobile Header Close */}
-          <div className="flex items-center justify-between pb-2 border-b border-slate-800 lg:hidden">
-            <span className="text-xs font-bold tracking-wider text-slate-400 uppercase">Navigation Menu</span>
+          <div className="flex items-center justify-between pb-2 border-b border-[#A22F12] lg:hidden">
+            <span className="text-xs font-bold tracking-wider text-orange-100 uppercase">Navigation Menu</span>
             <button 
               onClick={onClose}
-              className="p-1 rounded-md text-slate-400 hover:text-white hover:bg-slate-800"
+              className="p-1 rounded-md text-orange-100 hover:text-white hover:bg-[#A22F12]"
             >
               <X className="w-5 h-5" />
             </button>
@@ -112,10 +112,10 @@ export const LeftSidebar = ({
           {/* MAIN MENU (Requirement 10) */}
           <div>
             <div className="px-3 mb-2 flex items-center justify-between">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-orange-100">
                 Menu Navigation
               </span>
-              <span className="text-[10px] text-blue-400 font-mono">Lab 304</span>
+              <span className="text-[10px] text-orange-200 font-mono">Lab 304</span>
             </div>
 
             <nav className="space-y-1">
@@ -132,20 +132,20 @@ export const LeftSidebar = ({
                     }}
                     className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all group ${
                       isActive
-                        ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/30 font-bold'
-                        : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
+                        ? 'bg-[#9E2B11] text-white border border-white/25 shadow-md font-bold'
+                        : 'text-orange-50 hover:text-white hover:bg-[#A22F12]/70'
                     }`}
                   >
                     <div className="flex items-center space-x-3 truncate">
                       <Icon className={`w-4 h-4 shrink-0 transition-transform group-hover:scale-110 ${
-                        isActive ? 'text-white' : 'text-slate-400 group-hover:text-blue-400'
+                        isActive ? 'text-white' : 'text-orange-200 group-hover:text-white'
                       }`} />
                       <div className="text-left truncate">
                         <div className="truncate">{item.label}</div>
                       </div>
                     </div>
 
-                    {isActive && <ChevronRight className="w-3.5 h-3.5 text-white/80 shrink-0" />}
+                    {isActive && <ChevronRight className="w-3.5 h-3.5 text-white/90 shrink-0" />}
                   </button>
                 );
               })}
@@ -156,10 +156,10 @@ export const LeftSidebar = ({
                   onOpenNotifications();
                   onClose();
                 }}
-                className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800/60 transition-all group"
+                className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold text-orange-50 hover:text-white hover:bg-[#A22F12]/70 transition-all group"
               >
                 <div className="flex items-center space-x-3 truncate">
-                  <Bell className="w-4 h-4 shrink-0 text-slate-400 group-hover:text-blue-400 transition-transform group-hover:scale-110" />
+                  <Bell className="w-4 h-4 shrink-0 text-orange-200 group-hover:text-white transition-transform group-hover:scale-110" />
                   <span>Notifications</span>
                 </div>
               </button>
@@ -170,10 +170,10 @@ export const LeftSidebar = ({
                   onOpenProfile();
                   onClose();
                 }}
-                className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800/60 transition-all group"
+                className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold text-orange-50 hover:text-white hover:bg-[#A22F12]/70 transition-all group"
               >
                 <div className="flex items-center space-x-3 truncate">
-                  <User className="w-4 h-4 shrink-0 text-slate-400 group-hover:text-blue-400 transition-transform group-hover:scale-110" />
+                  <User className="w-4 h-4 shrink-0 text-orange-200 group-hover:text-white transition-transform group-hover:scale-110" />
                   <span>User Profile</span>
                 </div>
               </button>
@@ -182,9 +182,9 @@ export const LeftSidebar = ({
 
           {/* PRIVILEGED ADMIN PANEL */}
           {portalItems.length > 0 && (
-            <div className="pt-2 border-t border-slate-800/80">
+            <div className="pt-2 border-t border-[#A22F12]">
               <div className="px-3 mb-2 flex items-center justify-between">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-orange-100">
                   Admin Panel
                 </span>
               </div>
@@ -203,13 +203,13 @@ export const LeftSidebar = ({
                       }}
                       className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all group ${
                         isActive
-                          ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/30 font-bold'
-                          : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
+                          ? 'bg-[#9E2B11] text-white border border-white/25 shadow-md font-bold'
+                          : 'text-orange-50 hover:text-white hover:bg-[#A22F12]/70'
                       }`}
                     >
                       <div className="flex items-center space-x-3 truncate">
                         <Icon className={`w-4 h-4 shrink-0 transition-transform group-hover:scale-110 ${
-                          isActive ? 'text-white' : 'text-slate-400 group-hover:text-blue-400'
+                          isActive ? 'text-white' : 'text-orange-200 group-hover:text-white'
                         }`} />
                         <span className="truncate">{item.label}</span>
                       </div>
@@ -229,20 +229,20 @@ export const LeftSidebar = ({
           )}
 
           {/* Quick Laboratory Status Panel */}
-          <div className="p-3.5 rounded-2xl bg-slate-800/70 border border-slate-700 space-y-2">
+          <div className="p-3.5 rounded-2xl bg-[#A22F12]/80 border border-[#82220D] space-y-2">
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-2">
                 <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
                 </span>
                 <span className="text-xs font-bold text-white">Lab 304 Operational</span>
               </div>
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-mono">
+              <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-100 border border-emerald-400/30 font-mono">
                 Open
               </span>
             </div>
-            <p className="text-[10px] text-slate-400 leading-tight">
+            <p className="text-[10px] text-orange-100 leading-tight">
               Hours: 9:00 AM – 7:00 PM &bull; Central Electronics Storage
             </p>
           </div>
@@ -250,19 +250,19 @@ export const LeftSidebar = ({
         </div>
 
         {/* User Card & Logout at Bottom of Sidebar (Requirement 10) */}
-        <div className="p-3 border-t border-slate-800 bg-slate-950/70 space-y-2">
+        <div className="p-3 border-t border-[#A22F12] bg-[#9E2B11]/90 space-y-2">
           <div 
             onClick={onOpenProfile}
-            className="flex items-center space-x-3 p-1.5 rounded-xl hover:bg-slate-800/70 cursor-pointer transition-colors"
+            className="flex items-center space-x-3 p-1.5 rounded-xl hover:bg-[#82220D] cursor-pointer transition-colors"
           >
-            <div className="w-8 h-8 rounded-xl bg-blue-600 flex items-center justify-center text-white text-xs font-bold shadow-xs shrink-0">
+            <div className="w-8 h-8 rounded-xl bg-[#C83E1B] border border-white/25 flex items-center justify-center text-white text-xs font-bold shadow-xs shrink-0">
               {user?.fullName?.charAt(0) || 'U'}
             </div>
             <div className="truncate flex-1">
               <div className="text-xs font-bold text-white truncate leading-tight">
                 {user?.fullName || 'Student'}
               </div>
-              <div className="text-[10px] text-slate-400 font-mono leading-tight">
+              <div className="text-[10px] text-orange-100 font-mono leading-tight">
                 {user?.membershipId || 'ROBO-2026-042'}
               </div>
             </div>
@@ -271,7 +271,7 @@ export const LeftSidebar = ({
           {/* Requirement 10: Logout */}
           <button
             onClick={logout}
-            className="w-full flex items-center space-x-2 px-3 py-1.5 text-xs text-red-400 hover:text-red-300 hover:bg-red-500/10 rounded-xl font-semibold transition-colors"
+            className="w-full flex items-center space-x-2 px-3 py-1.5 text-xs text-orange-100 hover:text-white hover:bg-[#82220D] rounded-xl font-semibold transition-colors"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span>Logout</span>

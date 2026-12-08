@@ -209,29 +209,29 @@ export const SeniorManagementView = ({ onSeniorsUpdated = () => {} }) => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 animate-in fade-in">
-      {/* Top Navy Banner */}
-      <div className="bg-[#0F172A] p-6 sm:p-8 rounded-3xl text-white shadow-xl border border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      {/* Top Header Banner */}
+      <div className="bg-[#C83E1B] p-6 sm:p-8 rounded-3xl text-white shadow-xl border border-[#A22F12] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div>
-          <div className="flex items-center space-x-2 text-xs font-bold text-blue-400 uppercase tracking-wider mb-2 font-mono">
+          <div className="flex items-center space-x-2 text-xs font-bold text-orange-100 uppercase tracking-wider mb-2 font-mono">
             <Users className="w-4 h-4" />
             <span>Club Leadership Directory</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-black tracking-tight">
             Senior Management
           </h1>
-          <p className="mt-1 text-xs text-slate-300 max-w-xl">
+          <p className="mt-1 text-xs text-orange-50 max-w-xl">
             Register robotics club seniors, manage contact &amp; department details, and connect them directly to the student component permission request system.
           </p>
         </div>
 
         <div className="flex items-center gap-3 shrink-0">
-          <div className="px-4 py-3 rounded-2xl bg-white/5 border border-white/10 text-center min-w-[110px]">
-            <div className="text-2xl font-black text-blue-400 font-mono">{seniors.length}</div>
-            <div className="text-[11px] text-slate-400 font-medium">Registered Seniors</div>
+          <div className="px-4 py-3 rounded-2xl bg-[#9E2B11] border border-white/15 text-center min-w-[110px]">
+            <div className="text-2xl font-black text-white font-mono">{seniors.length}</div>
+            <div className="text-[11px] text-orange-100 font-medium">Registered Seniors</div>
           </div>
-          <div className="px-4 py-3 rounded-2xl bg-white/5 border border-white/10 text-center min-w-[110px]">
-            <div className="text-2xl font-black text-emerald-400 font-mono">{departmentCount}</div>
-            <div className="text-[11px] text-slate-400 font-medium">Departments</div>
+          <div className="px-4 py-3 rounded-2xl bg-[#9E2B11] border border-white/15 text-center min-w-[110px]">
+            <div className="text-2xl font-black text-emerald-300 font-mono">{departmentCount}</div>
+            <div className="text-[11px] text-orange-100 font-medium">Departments</div>
           </div>
         </div>
       </div>
@@ -247,7 +247,7 @@ export const SeniorManagementView = ({ onSeniorsUpdated = () => {} }) => {
         <div className="xl:col-span-4 bg-white rounded-3xl border border-slate-200/90 shadow-md p-6 space-y-5">
           <div className="flex items-center justify-between pb-3 border-b border-slate-100">
             <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 rounded-xl bg-[#0F172A] text-white flex items-center justify-center">
+              <div className="w-8 h-8 rounded-xl bg-[#C83E1B] text-white flex items-center justify-center">
                 <UserPlus className="w-4 h-4" />
               </div>
               <div>
@@ -382,7 +382,7 @@ export const SeniorManagementView = ({ onSeniorsUpdated = () => {} }) => {
             <button
               type="submit"
               disabled={submitting || !canManageSeniors}
-              className="w-full py-3 px-4 bg-[#0F172A] hover:bg-slate-800 text-white rounded-xl font-bold flex items-center justify-center space-x-2 shadow-md transition-all disabled:opacity-50 cursor-pointer"
+              className="w-full py-3 px-4 bg-[#C83E1B] hover:bg-[#A22F12] text-white rounded-xl font-bold flex items-center justify-center space-x-2 shadow-md transition-all disabled:opacity-50 cursor-pointer"
             >
               <Save className="w-4 h-4" />
               <span>{!canManageSeniors ? 'Senior/Admin Required' : submitting ? 'Saving...' : editingId ? 'Update Senior' : 'Save Senior'}</span>
@@ -478,7 +478,7 @@ export const SeniorManagementView = ({ onSeniorsUpdated = () => {} }) => {
                     <div className="space-y-3">
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex items-center space-x-3">
-                          <div className="w-11 h-11 rounded-2xl bg-[#0F172A] text-white font-black text-base flex items-center justify-center shrink-0">
+                          <div className="w-11 h-11 rounded-2xl bg-[#C83E1B] text-white font-black text-base flex items-center justify-center shrink-0">
                             {senior.fullName?.charAt(0)?.toUpperCase() || 'S'}
                           </div>
                           <div>
@@ -633,20 +633,20 @@ export const SeniorManagementView = ({ onSeniorsUpdated = () => {} }) => {
             className="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="p-5 bg-[#0F172A] text-white flex items-center justify-between">
+            <div className="p-5 bg-[#C83E1B] text-white flex items-center justify-between">
               <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center font-black text-base">
+                <div className="w-10 h-10 rounded-xl bg-[#9E2B11] border border-white/20 flex items-center justify-center font-black text-base">
                   {detailSenior.fullName?.charAt(0)?.toUpperCase() || 'S'}
                 </div>
                 <div>
                   <h3 className="text-base font-bold">{detailSenior.fullName}</h3>
-                  <p className="text-xs text-blue-300">{detailSenior.position}</p>
+                  <p className="text-xs text-orange-100">{detailSenior.position}</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setDetailSenior(null)}
-                className="w-7 h-7 rounded-full bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer"
+                className="w-7 h-7 rounded-full bg-[#9E2B11] text-orange-100 hover:text-white flex items-center justify-center cursor-pointer"
               >
                 &times;
               </button>

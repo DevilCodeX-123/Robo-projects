@@ -85,23 +85,23 @@ export const MaintenanceView = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 animate-in fade-in">
       
       {/* Header Banner */}
-      <div className="bg-[#0F172A] p-6 sm:p-8 rounded-3xl text-white shadow-xl border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-[#C83E1B] p-6 sm:p-8 rounded-3xl text-white shadow-xl border border-[#A22F12] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center space-x-2 text-xs font-bold text-amber-400 uppercase tracking-wider mb-2">
+          <div className="flex items-center space-x-2 text-xs font-bold text-orange-100 uppercase tracking-wider mb-2">
             <Wrench className="w-4 h-4" />
-            <span>Equipment Maintenance & Health Log</span>
+            <span>Equipment Maintenance &amp; Health Log</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            Repairs, Fault Triage & Lab Safety
+            Repairs, Fault Triage &amp; Lab Safety
           </h1>
-          <p className="mt-1 text-xs text-slate-300 max-w-xl">
+          <p className="mt-1 text-xs text-orange-50 max-w-xl">
             Report faulty sensors, motor driver burnouts, or broken chassis. Track service records and technician assignments.
           </p>
         </div>
 
         <button
           onClick={() => setShowModal(true)}
-          className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs shadow-md shadow-amber-500/20 transition-all shrink-0"
+          className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-white hover:bg-orange-50 text-[#C83E1B] font-bold text-xs shadow-md transition-all shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>Report Faulty Component</span>

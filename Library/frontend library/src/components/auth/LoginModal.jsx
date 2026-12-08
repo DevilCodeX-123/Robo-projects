@@ -79,9 +79,9 @@ export const LoginModal = ({ isOpen, onClose, allowDismiss = true, onAuthSuccess
         className="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="bg-[#0F172A] px-6 py-5 text-white flex items-center justify-between">
+        <div className="bg-[#C83E1B] px-6 py-5 text-white flex items-center justify-between">
           <div>
-            <div className="flex items-center space-x-2 text-xs font-mono uppercase tracking-wider text-blue-300">
+            <div className="flex items-center space-x-2 text-xs font-mono uppercase tracking-wider text-orange-100">
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>RoboStock Portal Auth</span>
             </div>
@@ -92,7 +92,7 @@ export const LoginModal = ({ isOpen, onClose, allowDismiss = true, onAuthSuccess
           {allowDismiss && (
             <button
               onClick={onClose}
-              className="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center"
+              className="w-8 h-8 rounded-full bg-[#9E2B11] hover:bg-[#82220D] text-orange-100 hover:text-white flex items-center justify-center"
               aria-label="Close sign in dialog"
             >
               <X className="w-4 h-4" />
@@ -110,7 +110,7 @@ export const LoginModal = ({ isOpen, onClose, allowDismiss = true, onAuthSuccess
                 setErrorMsg('');
               }}
               className={`py-2 rounded-lg transition-colors flex items-center justify-center space-x-1.5 ${
-                mode === 'login' ? 'bg-white text-[#0F172A] shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                mode === 'login' ? 'bg-white text-[#C83E1B] shadow-xs' : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               <LogIn className="w-3.5 h-3.5" />
@@ -123,7 +123,7 @@ export const LoginModal = ({ isOpen, onClose, allowDismiss = true, onAuthSuccess
                 setErrorMsg('');
               }}
               className={`py-2 rounded-lg transition-colors flex items-center justify-center space-x-1.5 ${
-                mode === 'register' ? 'bg-white text-[#0F172A] shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                mode === 'register' ? 'bg-white text-[#C83E1B] shadow-xs' : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               <UserPlus className="w-3.5 h-3.5" />
@@ -206,7 +206,7 @@ export const LoginModal = ({ isOpen, onClose, allowDismiss = true, onAuthSuccess
             <button
               type="submit"
               disabled={submitting}
-              className="w-full py-2.5 px-4 bg-[#0F172A] hover:bg-slate-800 text-white rounded-xl font-bold flex items-center justify-center space-x-2 shadow-sm transition-colors disabled:opacity-50 cursor-pointer"
+              className="w-full py-2.5 px-4 bg-[#C83E1B] hover:bg-[#A22F12] text-white rounded-xl font-bold flex items-center justify-center space-x-2 shadow-sm transition-colors disabled:opacity-50 cursor-pointer"
             >
               {mode === 'login' ? <LogIn className="w-4 h-4" /> : <UserPlus className="w-4 h-4" />}
               <span>

@@ -72,29 +72,29 @@ export const UserProfileModal = ({ isOpen, onClose }) => {
         className="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden max-h-[90vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Navy Header Card */}
-        <div className="bg-[#0F172A] p-6 text-white relative shrink-0">
+        {/* Header Card */}
+        <div className="bg-[#C83E1B] p-6 text-white relative shrink-0">
           <button
             type="button"
             onClick={onClose}
-            className="absolute top-4 right-4 p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white transition-colors cursor-pointer"
+            className="absolute top-4 right-4 p-1.5 rounded-full bg-white/15 hover:bg-white/25 text-orange-100 hover:text-white transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
 
           <div className="flex items-center space-x-4">
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-500 border-2 border-white/20 flex items-center justify-center text-white text-2xl font-black shadow-lg shadow-blue-500/20">
+            <div className="w-16 h-16 rounded-2xl bg-[#9E2B11] border-2 border-white/25 flex items-center justify-center text-white text-2xl font-black shadow-lg">
               {user?.fullName?.charAt(0)?.toUpperCase() || 'M'}
             </div>
             <div>
-              <div className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30 text-[10px] font-mono font-bold mb-1">
+              <div className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full bg-white/15 text-orange-100 border border-white/25 text-[10px] font-mono font-bold mb-1">
                 <BadgeCheck className="w-3 h-3" />
                 <span>{role || 'MEMBER'}</span>
               </div>
               <h2 className="text-xl font-black leading-tight text-white">
                 {user?.fullName || 'User'}
               </h2>
-              <p className="text-xs text-slate-400 font-mono mt-0.5">
+              <p className="text-xs text-orange-100 font-mono mt-0.5">
                 ID: {user?.membershipId || 'Not set'}
               </p>
             </div>
@@ -271,7 +271,7 @@ export const UserProfileModal = ({ isOpen, onClose }) => {
                 <button
                   type="button"
                   onClick={onClose}
-                  className="py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-bold transition-colors text-xs cursor-pointer"
+                  className="py-2.5 bg-[#C83E1B] hover:bg-[#A22F12] text-white rounded-xl font-bold transition-colors text-xs cursor-pointer"
                 >
                   Close Profile
                 </button>

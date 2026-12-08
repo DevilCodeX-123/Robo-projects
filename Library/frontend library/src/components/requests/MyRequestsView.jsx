@@ -470,20 +470,20 @@ export const MyRequestsView = ({ onBackHome = () => {}, onRefreshData = () => {}
             className="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="p-5 bg-[#0F172A] text-white flex items-center justify-between">
+            <div className="p-5 bg-[#C83E1B] text-white flex items-center justify-between">
               <div>
                 <h3 className="text-base font-bold text-white flex items-center space-x-2">
-                  <RotateCcw className="w-4 h-4 text-emerald-400" />
+                  <RotateCcw className="w-4 h-4 text-emerald-300" />
                   <span>Return Components to Smart Almirah</span>
                 </h3>
-                <p className="text-xs text-slate-400 mt-0.5">
+                <p className="text-xs text-orange-100 mt-0.5">
                   Request {returningReq.requestCode} &bull; Stock will update automatically upon return
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setReturningReq(null)}
-                className="w-7 h-7 rounded-full bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer"
+                className="w-7 h-7 rounded-full bg-[#9E2B11] text-orange-100 hover:text-white flex items-center justify-center cursor-pointer"
               >
                 &times;
               </button>

@@ -45,15 +45,15 @@ export const Navbar = ({
   const getRoleBadge = (userRole) => {
     const r = String(userRole || '').toUpperCase();
     if (r === 'ADMIN' || r === 'SENIOR') {
-      return { label: 'Admin', color: 'bg-slate-800 text-slate-200 border-slate-700' };
+      return { label: 'Admin', color: 'bg-[#9E2B11] text-white border-[#82220D]' };
     }
-    return { label: 'Student', color: 'bg-blue-950/70 text-blue-300 border-blue-800/80' };
+    return { label: 'Student', color: 'bg-white/15 text-orange-100 border-white/25' };
   };
 
   const roleInfo = getRoleBadge(role);
 
   return (
-    <header className="sticky top-0 z-40 bg-slate-900 border-b border-slate-800 shadow-sm">
+    <header className="sticky top-0 z-40 bg-[#C83E1B] border-b border-[#A22F12] shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           
@@ -62,7 +62,7 @@ export const Navbar = ({
             <button
               type="button"
               onClick={onToggleSidebar}
-              className="p-2 -ml-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 lg:hidden focus:outline-none"
+              className="p-2 -ml-2 rounded-lg text-orange-100 hover:text-white hover:bg-[#A22F12] lg:hidden focus:outline-none"
               title="Open Navigation"
             >
               <Menu className="w-5 h-5" />
@@ -72,17 +72,17 @@ export const Navbar = ({
               onClick={() => setCurrentView('home')} 
               className="flex items-center space-x-3 cursor-pointer group"
             >
-              <div className="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-xs group-hover:bg-blue-500 transition-colors">
+              <div className="w-10 h-10 rounded-xl bg-[#9E2B11] flex items-center justify-center text-white shadow-xs group-hover:bg-[#82220D] border border-white/20 transition-colors">
                 <Bot className="w-6 h-6" />
               </div>
               <div>
                 <div className="flex items-center space-x-2">
                   <span className="text-white font-bold text-lg tracking-tight">Robotics Club</span>
-                  <span className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] uppercase font-bold tracking-wider rounded bg-blue-500/20 text-blue-400 border border-blue-500/30">
+                  <span className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] uppercase font-bold tracking-wider rounded bg-white/15 text-orange-100 border border-white/25">
                     Lab v2.0
                   </span>
                 </div>
-                <p className="text-xs text-slate-400 tracking-wide">Electronic Components Inventory</p>
+                <p className="text-xs text-orange-100/90 tracking-wide">Electronic Components Inventory</p>
               </div>
             </div>
           </div>
@@ -93,14 +93,14 @@ export const Navbar = ({
               onClick={() => setCurrentView('home')}
               className={`flex items-center space-x-1.5 px-3 py-2 rounded-lg text-xs font-semibold transition-colors relative ${
                 currentView === 'home'
-                  ? 'text-white bg-slate-800/60 font-bold'
-                  : 'text-slate-300 hover:text-white hover:bg-slate-800/40'
+                  ? 'text-white bg-[#A22F12] font-bold'
+                  : 'text-orange-100 hover:text-white hover:bg-[#A22F12]/60'
               }`}
             >
-              <Home className="w-3.5 h-3.5 text-blue-400" />
+              <Home className="w-3.5 h-3.5 text-orange-200" />
               <span>Home</span>
               {currentView === 'home' && (
-                <span className="absolute bottom-0 left-2 right-2 h-0.5 bg-blue-500 rounded-full" />
+                <span className="absolute bottom-0 left-2 right-2 h-0.5 bg-white rounded-full" />
               )}
             </button>
 
@@ -108,14 +108,14 @@ export const Navbar = ({
               onClick={() => setCurrentView('components')}
               className={`flex items-center space-x-1.5 px-3 py-2 rounded-lg text-xs font-semibold transition-colors relative ${
                 currentView === 'components'
-                  ? 'text-white bg-slate-800/60 font-bold'
-                  : 'text-slate-300 hover:text-white hover:bg-slate-800/40'
+                  ? 'text-white bg-[#A22F12] font-bold'
+                  : 'text-orange-100 hover:text-white hover:bg-[#A22F12]/60'
               }`}
             >
-              <Layers className="w-3.5 h-3.5 text-blue-400" />
+              <Layers className="w-3.5 h-3.5 text-orange-200" />
               <span>Components</span>
               {currentView === 'components' && (
-                <span className="absolute bottom-0 left-2 right-2 h-0.5 bg-blue-500 rounded-full" />
+                <span className="absolute bottom-0 left-2 right-2 h-0.5 bg-white rounded-full" />
               )}
             </button>
 
@@ -123,14 +123,14 @@ export const Navbar = ({
               onClick={() => setCurrentView('my-requests')}
               className={`flex items-center space-x-1.5 px-3 py-2 rounded-lg text-xs font-semibold transition-colors relative ${
                 currentView === 'my-requests'
-                  ? 'text-white bg-slate-800/60 font-bold'
-                  : 'text-slate-300 hover:text-white hover:bg-slate-800/40'
+                  ? 'text-white bg-[#A22F12] font-bold'
+                  : 'text-orange-100 hover:text-white hover:bg-[#A22F12]/60'
               }`}
             >
-              <FileText className="w-3.5 h-3.5 text-blue-400" />
+              <FileText className="w-3.5 h-3.5 text-orange-200" />
               <span>My Requests</span>
               {currentView === 'my-requests' && (
-                <span className="absolute bottom-0 left-2 right-2 h-0.5 bg-blue-500 rounded-full" />
+                <span className="absolute bottom-0 left-2 right-2 h-0.5 bg-white rounded-full" />
               )}
             </button>
 
@@ -138,14 +138,14 @@ export const Navbar = ({
               onClick={() => setCurrentView('about')}
               className={`hidden lg:flex items-center space-x-1.5 px-3 py-2 rounded-lg text-xs font-semibold transition-colors relative ${
                 currentView === 'about'
-                  ? 'text-white bg-slate-800/60 font-bold'
-                  : 'text-slate-300 hover:text-white hover:bg-slate-800/40'
+                  ? 'text-white bg-[#A22F12] font-bold'
+                  : 'text-orange-100 hover:text-white hover:bg-[#A22F12]/60'
               }`}
             >
-              <Info className="w-3.5 h-3.5 text-blue-400" />
+              <Info className="w-3.5 h-3.5 text-orange-200" />
               <span>About</span>
               {currentView === 'about' && (
-                <span className="absolute bottom-0 left-2 right-2 h-0.5 bg-blue-500 rounded-full" />
+                <span className="absolute bottom-0 left-2 right-2 h-0.5 bg-white rounded-full" />
               )}
             </button>
 
@@ -153,14 +153,14 @@ export const Navbar = ({
               onClick={() => setCurrentView('settings')}
               className={`hidden lg:flex items-center space-x-1.5 px-3 py-2 rounded-lg text-xs font-semibold transition-colors relative ${
                 currentView === 'settings'
-                  ? 'text-white bg-slate-800/60 font-bold'
-                  : 'text-slate-300 hover:text-white hover:bg-slate-800/40'
+                  ? 'text-white bg-[#A22F12] font-bold'
+                  : 'text-orange-100 hover:text-white hover:bg-[#A22F12]/60'
               }`}
             >
-              <Sliders className="w-3.5 h-3.5 text-blue-400" />
+              <Sliders className="w-3.5 h-3.5 text-orange-200" />
               <span>Settings</span>
               {currentView === 'settings' && (
-                <span className="absolute bottom-0 left-2 right-2 h-0.5 bg-blue-500 rounded-full" />
+                <span className="absolute bottom-0 left-2 right-2 h-0.5 bg-white rounded-full" />
               )}
             </button>
 
@@ -172,34 +172,26 @@ export const Navbar = ({
               }}
               className={`flex items-center space-x-1.5 px-3 py-2 rounded-lg text-xs font-semibold transition-colors relative ${
                 ['dashboard', 'management-dashboard'].includes(currentView)
-                  ? 'text-white bg-slate-800/60 font-bold'
-                  : 'text-slate-300 hover:text-white hover:bg-slate-800/40'
+                  ? 'text-white bg-[#A22F12] font-bold'
+                  : 'text-orange-100 hover:text-white hover:bg-[#A22F12]/60'
               }`}
             >
-              <LayoutDashboard className="w-3.5 h-3.5 text-blue-400" />
+              <LayoutDashboard className="w-3.5 h-3.5 text-orange-200" />
               <span>
                 {role === 'ADMIN' || role === 'SENIOR' ? 'Admin Dashboard' : 'Student Dashboard'}
               </span>
               {['dashboard', 'management-dashboard'].includes(currentView) && (
-                <span className="absolute bottom-0 left-2 right-2 h-0.5 bg-blue-500 rounded-full" />
+                <span className="absolute bottom-0 left-2 right-2 h-0.5 bg-white rounded-full" />
               )}
             </button>
 
-            {user ? (
+            {user && (
               <button
                 onClick={logout}
-                className="flex items-center space-x-1.5 px-3 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-red-400 hover:bg-red-500/10 transition-colors"
+                className="flex items-center space-x-1.5 px-3 py-2 rounded-lg text-xs font-semibold text-orange-100 hover:text-white hover:bg-[#A22F12]/70 transition-colors"
               >
                 <LogOut className="w-3.5 h-3.5" />
                 <span>Logout</span>
-              </button>
-            ) : (
-              <button
-                onClick={onOpenLogin}
-                className="flex items-center space-x-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-blue-600 text-white hover:bg-blue-500 transition-colors"
-              >
-                <LogIn className="w-3.5 h-3.5" />
-                <span>Sign In</span>
               </button>
             )}
           </nav>
@@ -211,12 +203,12 @@ export const Navbar = ({
             <div className="relative">
               <button
                 onClick={() => setIsNotifOpen(!isNotifOpen)}
-                className="relative p-2 text-slate-300 hover:text-white hover:bg-slate-800 rounded-lg transition-colors"
+                className="relative p-2 text-orange-100 hover:text-white hover:bg-[#A22F12] rounded-lg transition-colors"
                 title="Notifications"
               >
                 <Bell className="w-5 h-5" />
                 {unreadCount > 0 && (
-                  <span className="absolute top-1.5 right-1.5 w-4 h-4 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center animate-pulse">
+                  <span className="absolute top-1.5 right-1.5 w-4 h-4 bg-white text-[#C83E1B] text-[10px] font-bold rounded-full flex items-center justify-center animate-pulse">
                     {unreadCount}
                   </span>
                 )}
@@ -225,9 +217,9 @@ export const Navbar = ({
               {/* Notification Popover */}
               {isNotifOpen && (
                 <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white text-slate-800 rounded-xl shadow-2xl border border-slate-200 overflow-hidden z-50">
-                  <div className="p-3.5 bg-slate-900 text-white flex items-center justify-between">
+                  <div className="p-3.5 bg-[#C83E1B] text-white flex items-center justify-between">
                     <span className="font-semibold text-sm">Laboratory Notifications</span>
-                    <span className="text-xs text-slate-400">{unreadCount} unread</span>
+                    <span className="text-xs text-orange-100">{unreadCount} unread</span>
                   </div>
                   <div className="max-h-80 overflow-y-auto divide-y divide-slate-100">
                     {notifications.length === 0 ? (
@@ -273,20 +265,20 @@ export const Navbar = ({
             <div className="relative">
               <button
                 onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                className="flex items-center space-x-2.5 p-1.5 rounded-lg hover:bg-slate-800/80 transition-colors text-left"
+                className="flex items-center space-x-2.5 p-1.5 rounded-lg hover:bg-[#A22F12]/80 transition-colors text-left"
               >
-                <div className="w-8 h-8 rounded-full bg-slate-700 border border-slate-600 flex items-center justify-center text-white text-sm font-semibold">
+                <div className="w-8 h-8 rounded-full bg-[#9E2B11] border border-white/25 flex items-center justify-center text-white text-sm font-semibold">
                   {user?.fullName?.charAt(0) || 'U'}
                 </div>
                 <div className="hidden sm:block">
                   <div className="text-white text-xs font-semibold leading-tight">
                     {user?.fullName || 'User'}
                   </div>
-                  <div className="text-[10px] text-slate-400 leading-tight">
+                  <div className="text-[10px] text-orange-100 leading-tight">
                     {roleInfo.label}
                   </div>
                 </div>
-                <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
+                <ChevronDown className="w-3.5 h-3.5 text-orange-100" />
               </button>
 
               {/* Role Switcher Menu */}

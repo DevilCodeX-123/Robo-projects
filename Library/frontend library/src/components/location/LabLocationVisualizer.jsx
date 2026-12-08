@@ -41,24 +41,24 @@ export const LabLocationVisualizer = ({ onClose }) => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 animate-in fade-in">
       
       {/* Top Banner */}
-      <div className="bg-[#0F172A] p-6 sm:p-8 rounded-3xl text-white shadow-xl border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-[#C83E1B] p-6 sm:p-8 rounded-3xl text-white shadow-xl border border-[#A22F12] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center space-x-2 text-xs font-bold text-emerald-400 uppercase tracking-wider mb-2">
+          <div className="flex items-center space-x-2 text-xs font-bold text-orange-100 uppercase tracking-wider mb-2">
             <Compass className="w-4 h-4" />
-            <span>Interactive Laboratory Map & Storage Navigator</span>
+            <span>Interactive Laboratory Map &amp; Storage Navigator</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            Lab Storage Hierarchy & QR Tags
+            Lab Storage Hierarchy &amp; QR Tags
           </h1>
-          <p className="mt-1 text-xs text-slate-300 max-w-xl">
-            Physical mapping: <span className="font-mono text-emerald-300 font-bold">Lab &rarr; Room 304 &rarr; Rack &rarr; Shelf &rarr; Box &rarr; (Coords)</span>
+          <p className="mt-1 text-xs text-orange-50 max-w-xl">
+            Physical mapping: <span className="font-mono text-emerald-200 font-bold">Lab &rarr; Room 304 &rarr; Rack &rarr; Shelf &rarr; Box &rarr; (Coords)</span>
           </p>
         </div>
 
         {onClose && (
           <button
             onClick={onClose}
-            className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200"
+            className="px-4 py-2 rounded-xl bg-[#9E2B11] hover:bg-[#82220D] text-xs font-semibold text-white border border-white/20"
           >
             &larr; Back to Dashboard
           </button>

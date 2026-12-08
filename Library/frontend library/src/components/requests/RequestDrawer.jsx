@@ -11,8 +11,6 @@ export const RequestDrawer = ({ isOpen, onClose, onSuccess }) => {
 
   const [projectName, setProjectName] = useState('Combat Robowar Titan');
   const [projectPurpose, setProjectPurpose] = useState('');
-  const [seniorApproverId, setSeniorApproverId] = useState('');
-  const [seniorContact, setSeniorContact] = useState('');
   const [expectedPickupDate, setExpectedPickupDate] = useState(
     new Date(Date.now() + 86400000).toISOString().split('T')[0]
   );
@@ -21,35 +19,20 @@ export const RequestDrawer = ({ isOpen, onClose, onSuccess }) => {
   );
   const [notes, setNotes] = useState('');
 
-  const [seniorsList, setSeniorsList] = useState([]);
   const [projectsList, setProjectsList] = useState([]);
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
 
-  // Fetch available registered seniors and projects
+  // Fetch available projects
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const seniorRes = await api.getSeniors();
-        if (seniorRes.success) {
-          const seniors = seniorRes.seniors || [];
-          setSeniorsList(seniors);
-          if (seniors.length > 0) {
-            const firstId = seniors[0]._id || seniors[0].id;
-            setSeniorApproverId(firstId);
-            setSeniorContact(seniors[0].phoneNumber || '');
-          } else {
-            setSeniorApproverId('');
-            setSeniorContact('');
-          }
-        }
-
         const projRes = await api.getProjects();
         if (projRes.success) {
           setProjectsList(projRes.projects);
         }
       } catch (err) {
-        console.error('Error fetching seniors/projects:', err);
+        console.error('Error fetching projects:', err);
       }
     };
 
@@ -57,15 +40,6 @@ export const RequestDrawer = ({ isOpen, onClose, onSuccess }) => {
       fetchData();
     }
   }, [isOpen]);
-
-  const handleSeniorChange = (e) => {
-    const sId = e.target.value;
-    setSeniorApproverId(sId);
-    const s = seniorsList.find(item => (item._id || item.id) === sId);
-    if (s) {
-      setSeniorContact(s.phoneNumber || '');
-    }
-  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -127,19 +101,19 @@ export const RequestDrawer = ({ isOpen, onClose, onSuccess }) => {
         onClick={(e) => e.stopPropagation()}
       >
         {/* Drawer Header */}
-        <div className="p-5 border-b border-slate-200 bg-[#0F172A] text-white flex items-center justify-between">
+        <div className="p-5 border-b border-[#A22F12] bg-[#C83E1B] text-white flex items-center justify-between">
           <div className="flex items-center space-x-2.5">
-            <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-[#9E2B11] flex items-center justify-center border border-white/20">
               <Send className="w-4 h-4 text-white" />
             </div>
             <div>
               <h2 className="text-base font-bold">New Component Request</h2>
-              <p className="text-xs text-slate-400">Request permission from seniors & reserve equipment</p>
+              <p className="text-xs text-orange-100">Request permission from seniors &amp; reserve equipment</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors"
+            className="p-1.5 text-orange-100 hover:text-white rounded-lg hover:bg-[#A22F12] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>

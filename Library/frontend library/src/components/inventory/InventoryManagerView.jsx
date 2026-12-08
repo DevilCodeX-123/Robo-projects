@@ -208,16 +208,16 @@ export const InventoryManagerView = ({ onRefreshData = () => {} }) => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       
       {/* Header Banner */}
-      <div className="bg-gradient-to-r from-[#0F172A] via-slate-900 to-indigo-950 p-6 sm:p-8 rounded-3xl text-white shadow-xl border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-gradient-to-r from-[#C83E1B] via-[#B83416] to-[#9E2B11] p-6 sm:p-8 rounded-3xl text-white shadow-xl border border-[#A22F12] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center space-x-2 text-xs font-bold text-emerald-400 uppercase tracking-wider mb-2">
+          <div className="flex items-center space-x-2 text-xs font-bold text-orange-100 uppercase tracking-wider mb-2">
             <ShieldCheck className="w-4 h-4" />
-            <span>Laboratory Operations & Inventory Manager</span>
+            <span>Laboratory Operations &amp; Inventory Manager</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            Inventory & Fulfillment Center
+            Inventory &amp; Fulfillment Center
           </h1>
-          <p className="mt-1 text-xs text-slate-300 max-w-xl">
+          <p className="mt-1 text-xs text-orange-50 max-w-xl">
             Physical equipment checkout, check-in return verification, condition damage inspection, and transaction ledger.
           </p>
         </div>
@@ -225,9 +225,9 @@ export const InventoryManagerView = ({ onRefreshData = () => {} }) => {
         <button
           onClick={handleExportCSV}
           disabled={exportingCsv}
-          className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold transition-all shrink-0 disabled:opacity-50"
+          className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-[#9E2B11] hover:bg-[#82220D] border border-white/25 text-white text-xs font-bold transition-all shrink-0 disabled:opacity-50"
         >
-          <Download className={`w-4 h-4 text-emerald-400 ${exportingCsv ? 'animate-bounce' : ''}`} />
+          <Download className={`w-4 h-4 text-orange-100 ${exportingCsv ? 'animate-bounce' : ''}`} />
           <span>{exportingCsv ? 'Downloading CSV...' : 'Export Inventory CSV'}</span>
         </button>
       </div>

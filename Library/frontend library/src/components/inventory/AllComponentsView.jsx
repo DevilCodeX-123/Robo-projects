@@ -56,38 +56,38 @@ export const AllComponentsView = ({
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 animate-in fade-in">
       
       {/* Top Header Banner */}
-      <div className="bg-[#0F172A] rounded-3xl p-6 sm:p-8 text-white border border-slate-800 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="bg-[#C83E1B] rounded-3xl p-6 sm:p-8 text-white border border-[#A22F12] shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
           <button
             onClick={onBackToAlmirah}
-            className="inline-flex items-center space-x-2 text-xs font-bold text-blue-400 hover:text-blue-300 mb-3 group"
+            className="inline-flex items-center space-x-2 text-xs font-bold text-orange-100 hover:text-white mb-3 group"
           >
             <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
             <span>Back to Smart Digital Almirah</span>
           </button>
           <div className="flex items-center space-x-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-blue-500 animate-pulse" />
-            <span className="text-xs font-mono font-bold tracking-widest text-blue-400 uppercase">
+            <span className="w-2.5 h-2.5 rounded-full bg-orange-200 animate-pulse" />
+            <span className="text-xs font-mono font-bold tracking-widest text-orange-100 uppercase">
               Lab 304 Central Inventory
             </span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-black tracking-tight mt-1">
             Complete Robotics Components Directory
           </h1>
-          <p className="text-xs text-slate-300 mt-1 max-w-xl">
+          <p className="text-xs text-orange-50 mt-1 max-w-xl">
             Browse all 24 standard laboratory components, real-time stock counters, function specifications, and storage positions.
           </p>
         </div>
 
         {/* Stats Counters */}
         <div className="flex items-center space-x-3 shrink-0">
-          <div className="p-4 rounded-2xl bg-white/5 border border-white/10 text-center min-w-[100px]">
-            <div className="text-2xl font-black text-blue-400 font-mono">{components.length}</div>
-            <div className="text-[11px] text-slate-400 font-medium">Unique Types</div>
+          <div className="p-4 rounded-2xl bg-[#9E2B11] border border-white/15 text-center min-w-[100px]">
+            <div className="text-2xl font-black text-white font-mono">{components.length}</div>
+            <div className="text-[11px] text-orange-100 font-medium">Unique Types</div>
           </div>
-          <div className="p-4 rounded-2xl bg-white/5 border border-white/10 text-center min-w-[100px]">
-            <div className="text-2xl font-black text-emerald-400 font-mono">{totalItemsCount}</div>
-            <div className="text-[11px] text-slate-400 font-medium">Total Quantity</div>
+          <div className="p-4 rounded-2xl bg-[#9E2B11] border border-white/15 text-center min-w-[100px]">
+            <div className="text-2xl font-black text-emerald-300 font-mono">{totalItemsCount}</div>
+            <div className="text-[11px] text-orange-100 font-medium">Total Quantity</div>
           </div>
         </div>
       </div>
@@ -121,7 +121,7 @@ export const AllComponentsView = ({
                 onClick={() => setStockFilter(pill.id)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
                   stockFilter === pill.id
-                    ? 'bg-slate-900 text-white shadow-xs'
+                    ? 'bg-[#C83E1B] text-white shadow-xs'
                     : 'bg-slate-100 text-slate-600 hover:text-slate-900'
                 }`}
               >
