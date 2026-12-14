@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: robo-stock
+    runtime: node
+    plan: free
+    # devDependencies (vite, tailwind) are needed to build the frontend even though NODE_ENV=production
+    buildCommand: npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI          # required: Render's disk is ephemeral, the JSON fallback would lose data
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL          # first administrator, created only when the database is empty
+        sync: false
+      - key: ADMIN_PASSWORD       # 8+ characters; change it after first login
+        sync: false
+      - key: ENABLE_DEMO_AUTH     # must stay false in production (server refuses to start otherwise)
+        value: "false"
